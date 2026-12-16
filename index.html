@@ -98,70 +98,106 @@ function startGame(){en=[];bu=[];score=0;lives=3;px=250;run=true;loop();}
 function loop(){if(!run)return;requestAnimationFrame(loop);ctx.clearRect(0,0,500,600);ctx.fillStyle='#0ff';ctx.fillRect(px-15,560,30,20);en.forEach((e,i)=>{e.y+=2;ctx.fillStyle='#f0f';ctx.fillRect(e.x-12,e.y-12,24,24);if(e.y>590){en.splice(i,1);lives--;if(lives<=0)run=false;} bu.forEach((b,bi)=>{if(Math.abs(e.x-b.x)<20&&Math.abs(e.y-b.y)<20){en.splice(i,1);bu.splice(bi,1);score++;}})});bu.forEach((b,i)=>{b.y-=6;ctx.fillStyle='#0ff';ctx.beginPath();ctx.arc(b.x,b.y,4,0,6.28);ctx.fill();if(b.y<0)bu.splice(i,1);});if(Math.random()<0.05)en.push({x:Math.random()*460+20,y:-20});document.getElementById('scoreTxt').innerText='SCORE '+score;document.getElementById('livesTxt').innerText='❤️'.repeat(lives);});}
 window.addEventListener('keydown',e=>{if(e.key=='ArrowLeft')px-=15;if(e.key=='ArrowRight')px+=15;if(e.key==' ')bu.push({x:px,y:540});});
 document.getElementById('game').addEventListener('touchstart',e=>{let x=e.touches[0].clientX;let rect=document.getElementById('game').getBoundingClientRect();px=(x-rect.left)/rect.width*500;bu.push({x:px,y:540});});
+</script <
+  
+</section>
+  <!-- ===== KONDM V2 - FLIP CARD + GAME BENERAN ===== -->
+<style>
+.kondm-card{perspective:800px; width:150px; height:190px; cursor:pointer;}
+.kondm-inner{position:relative; width:100%; height:100%; transition:transform .6s; transform-style:preserve-3d;}
+.kondm-card.flip .kondm-inner{transform:rotateY(180deg);}
+.kondm-front,.kondm-back{position:absolute; width:100%; height:100%; backface-visibility:hidden; border-radius:15px; padding:12px; box-sizing:border-box; display:flex; flex-direction:column; justify-content:center; align-items:center;}
+.kondm-back{transform:rotateY(180deg); background:#1a1a2e; font-size:12px; line-height:1.4;}
+#gameArea{position:relative; width:100%; height:220px; background:#0d0d1a; border:2px dashed #ff00a8; border-radius:15px; overflow:hidden;}
+#buzzer{position:absolute; font-size:35px; cursor:pointer; transition:all .3s; user-select:none;}
+</style>
+
+<section id="kondm" style="background:#0a0a12; padding:30px 15px; font-family:sans-serif; color:white; text-align:center; border-top:3px solid #00f0ff; border-bottom:3px solid #ff00a8;">
+<h2 style="font-size:32px; color:#00f0ff; text-shadow:0 0 15px #00f0ff; margin:0;">KONDM</h2>
+<p style="color:#ff00a8; font-weight:bold;">Bukan Jaga Negara, Cuma Bungkam Resah</p>
+<p style="font-size:12px; opacity:.7;">Klik kartunya biar muter! 👇</p>
+
+<div style="display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-top:10px;">
+
+  <div class="kondm-card" onclick="this.classList.toggle('flip')">
+    <div class="kondm-inner">
+      <div class="kondm-front" style="background:#151524; border:2px solid #00f0ff;"><div style="font-size:40px;">😊</div><b>MC</b><small>Tap buat flip!</small></div>
+      <div class="kondm-back" style="border:2px solid #00f0ff;"><b>MC - LEADER</b><br>Manis + Capoeira jalanan.<br>Skill: Tendangan Maut<br>“Senyum dulu, tendang kemudian.”</div>
+    </div>
+  </div>
+
+  <div class="kondm-card" onclick="this.classList.toggle('flip')">
+    <div class="kondm-inner">
+      <div class="kondm-front" style="background:#151524; border:2px solid #8b9dff;"><div style="font-size:40px;">🧊</div><b>SI DINGIN</b><small>Tap buat flip!</small></div>
+      <div class="kondm-back" style="border:2px solid #8b9dff;"><b>SI DINGIN</b><br>Diem karena gak punya siapa-siapa.<br>Skill: Brutal Mode<br>KONDM = keluarga pertama dia.</div>
+    </div>
+  </div>
+
+  <div class="kondm-card" onclick="this.classList.toggle('flip')">
+    <div class="kondm-inner">
+      <div class="kondm-front" style="background:#151524; border:2px solid #ffcc00;"><div style="font-size:40px;">🤣</div><b>SI PELAWAK</b><small>Tap buat flip!</small></div>
+      <div class="kondm-back" style="border:2px solid #ffcc00;"><b>SI PELAWAK</b><br>Bacot terus karena takut sepi.<br>Skill: Radar Gosip<br>“Sepi itu musuh gua.”</div>
+    </div>
+  </div>
+
+  <div class="kondm-card" onclick="this.classList.toggle('flip')">
+    <div class="kondm-inner">
+      <div class="kondm-front" style="background:#151524; border:2px solid #ff6b9d;"><div style="font-size:40px;">🔥</div><b>CEWEK CUPU</b><small>Tap buat flip!</small></div>
+      <div class="kondm-back" style="border:2px solid #ff6b9d;"><b>CEWEK CUPU</b><br>Cupu tapi paling berani.<br>Skill: Nyali Baja<br>Muak dibilang cewek gak usah ikut.</div>
+    </div>
+  </div>
+
+  <div class="kondm-card" onclick="this.classList.toggle('flip')">
+    <div class="kondm-inner">
+      <div class="kondm-front" style="background:#151524; border:2px solid #ff00a8;"><div style="font-size:40px;">💻✨</div><b>SEVEN</b><small>Tap buat flip!</small></div>
+      <div class="kondm-back" style="border:2px solid #ff00a8;"><b>SEVEN - HACKER</b><br>Cantik, Girly, Centil.<br>Skill: Retas 1 Detik<br>“Udah selesai loh 😜✨”<br>Selalu on cam buat mereka.</div>
+    </div>
+  </div>
+</div>
+
+<!-- GAME NYARI MANGSA BENERAN -->
+<div style="margin-top:25px; max-width:450px; margin-left:auto; margin-right:auto;">
+  <h3>🎯 MINI GAME: NYARI MANGSA</h3>
+  <p style="font-size:13px;">Tap buzzer 🤬 yang lari-lari itu! Seven yang ngasih info.</p>
+  <p>Score: <b id="score" style="color:#00f0ff;">0</b> | Waktu: <b id="timer" style="color:#ff00a8;">30</b> detik</p>
+  <div id="gameArea">
+    <div id="buzzer" onclick="tangkap()">🤬</div>
+  </div>
+  <p id="gameMsg" style="font-size:13px; margin-top:10px;">Seven: Mangsa belum ketemu, gas kejar! 💨</p>
+  <button onclick="mulaiGame()" style="background:#ff00a8; color:white; border:none; padding:12px 25px; border-radius:20px; font-weight:bold; cursor:pointer; margin-top:5px;">▶️ MULAI BERBURU</button>
+</div>
+
+<script>
+let skor=0, waktu=30, jalan=false, interval;
+function pindah(){
+  let a=document.getElementById('gameArea');
+  let b=document.getElementById('buzzer');
+  b.style.left=Math.random()*85+'%';
+  b.style.top=Math.random()*75+'%';
+}
+function mulaiGame(){
+  skor=0; waktu=30; jalan=true;
+  document.getElementById('score').innerText=skor;
+  document.getElementById('timer').innerText=waktu;
+  document.getElementById('gameMsg').innerText='Seven: Gas! Kejar buzzer-nya! 💨';
+  pindah();
+  clearInterval(interval);
+  interval=setInterval(()=>{
+    waktu--;
+    document.getElementById('timer').innerText=waktu;
+    pindah();
+    if(waktu<=0){ clearInterval(interval); jalan=false; document.getElementById('gameMsg').innerText='Seven: Udah selesai loh 😜✨ Mangsa lu: '+skor+' buzzer!'; }
+  },1000);
+}
+function tangkap(){
+  if(!jalan){ document.getElementById('gameMsg').innerText='Seven: Klik MULAI BERBURU dulu!'; return; }
+  skor++;
+  document.getElementById('score').innerText=skor;
+  document.getElementById('gameMsg').innerText='Seven: Kena 1! Lanjut! 🔥';
+  pindah();
+}
+pindah();
 </script>
-  <!-- ===== MENU KONDM DI DALEM MABIR GACOR ===== -->
-<section id="kondm" style="background:#0a0a12; padding:30px 15px; font-family:'Poppins',sans-serif; color:white; text-align:center; border-top:3px solid #00f0ff; border-bottom:3px solid #ff00a8;">
-
-  <h2 style="font-size:32px; color:#00f0ff; text-shadow:0 0 15px #00f0ff; margin:0;">KONDM</h2>
-  <p style="color:#ff00a8; font-weight:bold; margin:5px 0 20px;">Bukan Jaga Negara, Cuma Bungkam Resah</p>
-  <p style="font-size:13px; opacity:0.8; max-width:400px; margin:0 auto 20px;">
-    5 mahasiswa yang gabut, muak, resah. Malem-malem keluar cuma buat bungkam resah di kepala mereka sendiri. Bukan pahlawan, cuma temen nongkrong jam 1 pagi.
-  </p>
-
-  <!-- KARTU KARAKTER -->
-  <div style="display:flex; flex-wrap:wrap; gap:12px; justify-content:center;">
-
-    <div onclick="alert('MC - Manis + Capoeira Jalanan. Senyum pas liat spanduk jatuh. Pemimpin KONDM.')" style="flex:1 1 140px; max-width:170px; background:#151524; border:2px solid #00f0ff; border-radius:15px; padding:15px; cursor:pointer;">
-      <div style="font-size:35px;">😊</div>
-      <b style="color:#00f0ff;">MC</b><br>
-      <small>Manis + Capoeira<br>Leader KONDM</small>
-    </div>
-
-    <div onclick="alert('Si Dingin - Diem bukan karena cool, tapi karena gak punya siapa-siapa. KONDM itu keluarga pertama dia.')" style="flex:1 1 140px; max-width:170px; background:#151524; border:2px solid #8b9dff; border-radius:15px; padding:15px; cursor:pointer;">
-      <div style="font-size:35px;">🧊</div>
-      <b style="color:#8b9dff;">SI DINGIN</b><br>
-      <small>Diem, Brutal<br>Gak Punya Siapa-Siapa</small>
-    </div>
-
-    <div onclick="alert('Si Pelawak - Bacot terus karena takut sepi. Radar gosip Gotham.')" style="flex:1 1 140px; max-width:170px; background:#151524; border:2px solid #ffcc00; border-radius:15px; padding:15px; cursor:pointer;">
-      <div style="font-size:35px;">🤣</div>
-      <b style="color:#ffcc00;">SI PELAWAK</b><br>
-      <small>Bacot Terus<br>Takut Sepi</small>
-    </div>
-
-    <div onclick="alert('Cewek Cupu - Cupu wajar mahasiswi, tapi paling berani kalo kawan diculik. Muak dibilang cewek gak usah ikut demo.')" style="flex:1 1 140px; max-width:170px; background:#151524; border:2px solid #ff6b9d; border-radius:15px; padding:15px; cursor:pointer;">
-      <div style="font-size:35px;">🔥</div>
-      <b style="color:#ff6b9d;">CEWEK CUPU</b><br>
-      <small>Cupu Tapi Berani<br>Nyali KONDM</small>
-    </div>
-
-    <div onclick="alert('Seven - Cantik, Girly, Centil. Hacker KONDM. Bikin jaringan khusus bisa dipake di medan manapun. Rayan nyuruh retas, detikkan beres. Selalu on cam buat mereka berempat.')" style="flex:1 1 140px; max-width:170px; background:#151524; border:2px solid #ff00a8; border-radius:15px; padding:15px; cursor:pointer;">
-      <div style="font-size:35px;">💻✨</div>
-      <b style="color:#ff00a8;">SEVEN</b><br>
-      <small>Cantik, Girly, Centil<br>Hacker KONDM</small>
-    </div>
-
-  </div>
-
-  <!-- MINI GAME + WARKOP -->
-  <div style="display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-top:20px;">
-
-    <div style="flex:1 1 200px; background:#1a0033; border:2px dashed #ff00a8; border-radius:15px; padding:15px;">
-      <b>🎯 MINI GAME: NYARI MANGSA</b><br>
-      <small>Malem-malem di Gotham, cari buzzer!</small><br><br>
-      <button onclick="alert('Mangsa ketemu! Seven: Udah selesai loh 😜✨')" style="background:#ff00a8; color:white; border:none; padding:10px 18px; border-radius:20px; font-weight:bold; cursor:pointer;">GAS NYARI MANGSA</button>
-    </div>
-
-    <div style="flex:1 1 200px; background:#001a1a; border:2px dashed #00f0ff; border-radius:15px; padding:15px;">
-      <b>☕ WARKOP CORNER - Buka Jam 1 Pagi</b><br>
-      <small>Kopi Gacor • Indomie Resah • Gorengan Mode Stealth</small><br><br>
-      <button onclick="alert('Warkop buka! Ceritain resah lu, jangan dipendem sendiri.')" style="background:#00f0ff; color:black; border:none; padding:10px 18px; border-radius:20px; font-weight:bold; cursor:pointer;">CURHAT DI WARKOP</button>
-    </div>
-
-  </div>
-
-  <p style="margin-top:20px; font-size:12px; opacity:0.6;">Yang perlu diubah hanya pemikiran.</p>
-
 </section>
 </body>
 </html>
