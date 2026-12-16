@@ -99,5 +99,69 @@ function loop(){if(!run)return;requestAnimationFrame(loop);ctx.clearRect(0,0,500
 window.addEventListener('keydown',e=>{if(e.key=='ArrowLeft')px-=15;if(e.key=='ArrowRight')px+=15;if(e.key==' ')bu.push({x:px,y:540});});
 document.getElementById('game').addEventListener('touchstart',e=>{let x=e.touches[0].clientX;let rect=document.getElementById('game').getBoundingClientRect();px=(x-rect.left)/rect.width*500;bu.push({x:px,y:540});});
 </script>
+  <!-- ===== MENU KONDM DI DALEM MABIR GACOR ===== -->
+<section id="kondm" style="background:#0a0a12; padding:30px 15px; font-family:'Poppins',sans-serif; color:white; text-align:center; border-top:3px solid #00f0ff; border-bottom:3px solid #ff00a8;">
+
+  <h2 style="font-size:32px; color:#00f0ff; text-shadow:0 0 15px #00f0ff; margin:0;">KONDM</h2>
+  <p style="color:#ff00a8; font-weight:bold; margin:5px 0 20px;">Bukan Jaga Negara, Cuma Bungkam Resah</p>
+  <p style="font-size:13px; opacity:0.8; max-width:400px; margin:0 auto 20px;">
+    5 mahasiswa yang gabut, muak, resah. Malem-malem keluar cuma buat bungkam resah di kepala mereka sendiri. Bukan pahlawan, cuma temen nongkrong jam 1 pagi.
+  </p>
+
+  <!-- KARTU KARAKTER -->
+  <div style="display:flex; flex-wrap:wrap; gap:12px; justify-content:center;">
+
+    <div onclick="alert('MC - Manis + Capoeira Jalanan. Senyum pas liat spanduk jatuh. Pemimpin KONDM.')" style="flex:1 1 140px; max-width:170px; background:#151524; border:2px solid #00f0ff; border-radius:15px; padding:15px; cursor:pointer;">
+      <div style="font-size:35px;">😊</div>
+      <b style="color:#00f0ff;">MC</b><br>
+      <small>Manis + Capoeira<br>Leader KONDM</small>
+    </div>
+
+    <div onclick="alert('Si Dingin - Diem bukan karena cool, tapi karena gak punya siapa-siapa. KONDM itu keluarga pertama dia.')" style="flex:1 1 140px; max-width:170px; background:#151524; border:2px solid #8b9dff; border-radius:15px; padding:15px; cursor:pointer;">
+      <div style="font-size:35px;">🧊</div>
+      <b style="color:#8b9dff;">SI DINGIN</b><br>
+      <small>Diem, Brutal<br>Gak Punya Siapa-Siapa</small>
+    </div>
+
+    <div onclick="alert('Si Pelawak - Bacot terus karena takut sepi. Radar gosip Gotham.')" style="flex:1 1 140px; max-width:170px; background:#151524; border:2px solid #ffcc00; border-radius:15px; padding:15px; cursor:pointer;">
+      <div style="font-size:35px;">🤣</div>
+      <b style="color:#ffcc00;">SI PELAWAK</b><br>
+      <small>Bacot Terus<br>Takut Sepi</small>
+    </div>
+
+    <div onclick="alert('Cewek Cupu - Cupu wajar mahasiswi, tapi paling berani kalo kawan diculik. Muak dibilang cewek gak usah ikut demo.')" style="flex:1 1 140px; max-width:170px; background:#151524; border:2px solid #ff6b9d; border-radius:15px; padding:15px; cursor:pointer;">
+      <div style="font-size:35px;">🔥</div>
+      <b style="color:#ff6b9d;">CEWEK CUPU</b><br>
+      <small>Cupu Tapi Berani<br>Nyali KONDM</small>
+    </div>
+
+    <div onclick="alert('Seven - Cantik, Girly, Centil. Hacker KONDM. Bikin jaringan khusus bisa dipake di medan manapun. Rayan nyuruh retas, detikkan beres. Selalu on cam buat mereka berempat.')" style="flex:1 1 140px; max-width:170px; background:#151524; border:2px solid #ff00a8; border-radius:15px; padding:15px; cursor:pointer;">
+      <div style="font-size:35px;">💻✨</div>
+      <b style="color:#ff00a8;">SEVEN</b><br>
+      <small>Cantik, Girly, Centil<br>Hacker KONDM</small>
+    </div>
+
+  </div>
+
+  <!-- MINI GAME + WARKOP -->
+  <div style="display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-top:20px;">
+
+    <div style="flex:1 1 200px; background:#1a0033; border:2px dashed #ff00a8; border-radius:15px; padding:15px;">
+      <b>🎯 MINI GAME: NYARI MANGSA</b><br>
+      <small>Malem-malem di Gotham, cari buzzer!</small><br><br>
+      <button onclick="alert('Mangsa ketemu! Seven: Udah selesai loh 😜✨')" style="background:#ff00a8; color:white; border:none; padding:10px 18px; border-radius:20px; font-weight:bold; cursor:pointer;">GAS NYARI MANGSA</button>
+    </div>
+
+    <div style="flex:1 1 200px; background:#001a1a; border:2px dashed #00f0ff; border-radius:15px; padding:15px;">
+      <b>☕ WARKOP CORNER - Buka Jam 1 Pagi</b><br>
+      <small>Kopi Gacor • Indomie Resah • Gorengan Mode Stealth</small><br><br>
+      <button onclick="alert('Warkop buka! Ceritain resah lu, jangan dipendem sendiri.')" style="background:#00f0ff; color:black; border:none; padding:10px 18px; border-radius:20px; font-weight:bold; cursor:pointer;">CURHAT DI WARKOP</button>
+    </div>
+
+  </div>
+
+  <p style="margin-top:20px; font-size:12px; opacity:0.6;">Yang perlu diubah hanya pemikiran.</p>
+
+</section>
 </body>
 </html>
